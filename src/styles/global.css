@@ -1,0 +1,581 @@
+/* ==================================================
+   1. DESIGN VARIABLES
+   Change these values to personalize the whole site.
+   ================================================== */
+
+:root {
+  --color-background: #f5f6f3;
+  --color-surface: #ffffff;
+
+  --color-text: #182126;
+  --color-text-secondary: #59666c;
+
+  --color-accent: #176b75;
+  --color-accent-dark: #0d4850;
+  --color-accent-light: #dcecee;
+
+  --color-border: #d4dbdd;
+  --color-shadow: rgba(23, 41, 49, 0.1);
+
+  --page-width: 1120px;
+  --page-padding: 24px;
+
+  --section-spacing: 6rem;
+  --content-gap: 3rem;
+
+  --border-radius-small: 6px;
+  --border-radius-medium: 12px;
+
+  --transition-speed: 180ms;
+}
+
+
+/* ==================================================
+   2. BASIC RESET
+   ================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+
+  background-color: var(--color-background);
+  color: var(--color-text);
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  font-size: 1rem;
+  line-height: 1.65;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  display: block;
+}
+
+
+/* ==================================================
+   3. GLOBAL TYPOGRAPHY
+   ================================================== */
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  color: var(--color-text);
+  line-height: 1.15;
+}
+
+h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+p {
+  max-width: 70ch;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+
+  transition:
+    color var(--transition-speed) ease,
+    text-decoration-color var(--transition-speed) ease;
+}
+
+a:hover {
+  color: var(--color-accent-dark);
+}
+
+a:focus-visible {
+  border-radius: 3px;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+
+/* ==================================================
+   4. IMAGES AND VIDEOS
+   ================================================== */
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+  border-radius: var(--border-radius-medium);
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+
+/* ==================================================
+   5. MAIN PAGE CONTAINER
+   ================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+
+/* ==================================================
+   6. HEADER
+   ================================================== */
+
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 5rem var(--page-padding) 4rem;
+
+  text-align: center;
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--color-surface) 0%,
+      var(--color-background) 100%
+    );
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header h1 {
+  margin-bottom: 1rem;
+}
+
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+
+  gap: 0.75rem;
+
+  color: var(--color-text-secondary);
+}
+
+.site-links a {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.site-links a:hover {
+  color: var(--color-accent);
+}
+
+
+/* ==================================================
+   7. ABOUT SECTION
+   ================================================== */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) 0.8fr 1.7fr;
+  gap: var(--content-gap);
+  align-items: center;
+
+  padding-block: var(--section-spacing);
+}
+
+.about-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+
+  border: 1px solid var(--color-border);
+  box-shadow: 0 12px 30px var(--color-shadow);
+}
+
+.about-details {
+  color: var(--color-text-secondary);
+}
+
+.about-details p {
+  margin-bottom: 0.45rem;
+}
+
+.about-details p:first-child {
+  color: var(--color-text);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.about-biography h2 {
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.about-biography h2 {
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.about-biography p {
+  margin-bottom: 0;
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+}
+
+
+/* ==================================================
+   8. PROJECTS SECTION
+   ================================================== */
+
+.projects {
+  padding-bottom: var(--section-spacing);
+  border-top: 1px solid var(--color-border);
+}
+
+
+/* ==================================================
+   9. INDIVIDUAL PROJECT
+   ================================================== */
+
+.project {
+  padding-block: var(--section-spacing);
+}
+
+.project + .project {
+  border-top: 1px solid var(--color-border);
+}
+
+.project-title {
+  max-width: 1000px;
+  margin-bottom: 2rem;
+}
+
+/* 2x2 Grid Layout */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: var(--content-gap);
+  align-items: start;
+}
+
+/* Main Photo Styling */
+.project-main-media img {
+  width: 100%;
+  height: auto;
+  max-height: 450px;
+  object-fit: cover;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-medium);
+  box-shadow: 0 14px 35px var(--color-shadow);
+}
+
+.project-description {
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+}
+
+.project-description p:last-child {
+  margin-bottom: 0;
+}
+
+/* 2-Column Grid for Supplementary Media */
+.project-sub-media {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Split into 2 equal large columns */
+  gap: 1.25rem;
+}
+
+.media-thumb img,
+.media-thumb video {
+  width: 100%;
+  aspect-ratio: 4 / 3; /* Expanded rectangular shape instead of 1:1 square */
+  object-fit: cover;
+  border-radius: var(--border-radius-medium);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 6px 18px var(--color-shadow);
+  background-color: var(--color-surface);
+
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.media-thumb img:hover,
+.media-thumb video:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(23, 41, 49, 0.15);
+}
+
+
+/* Reverses Left & Right Columns for Alternating Projects */
+
+.project--reversed .project-description {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.project--reversed .project-main-media {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.project--reversed .project-sub-media {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.project--reversed .project-skills {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+
+/* ==================================================
+   10. PROJECT SKILLS
+   ================================================== */
+
+.project-skills {
+  margin-top: 0;
+}
+
+.project-skills h3 {
+  color: var(--color-text-secondary);
+}
+
+.project-skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.project-skills li {
+  padding: 0.45rem 0.85rem;
+
+  color: var(--color-accent-dark);
+  background-color: var(--color-accent-light);
+
+  border: 1px solid rgba(23, 107, 117, 0.18);
+  border-radius: 999px;
+
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+
+/* ==================================================
+   RESPONSIVE OVERRIDES (TABLET & MOBILE)
+   ================================================== */
+
+@media (max-width: 850px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  /* Reset ordering back to natural vertical stack on mobile */
+  .project--reversed .project-description,
+  .project--reversed .project-main-media,
+  .project--reversed .project-sub-media,
+  .project--reversed .project-skills {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* ==================================================
+   11. FOOTER
+   ================================================== */
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+
+  padding: 2.5rem max(
+    var(--page-padding),
+    calc((100% - var(--page-width)) / 2 + var(--page-padding))
+  );
+
+  color: var(--color-text-secondary);
+  background-color: #e9edeb;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: var(--color-text-secondary);
+}
+
+.site-footer a:hover {
+  color: var(--color-accent);
+}
+
+
+/* ==================================================
+   12. TABLET LAYOUT
+   ================================================== */
+
+@media (max-width: 850px) {
+  :root {
+    --section-spacing: 4.5rem;
+    --content-gap: 2rem;
+  }
+
+  .about {
+    grid-template-columns: minmax(160px, 0.7fr) 1.3fr;
+  }
+
+  .about-biography {
+    grid-column: 1 / -1;
+  }
+
+  .project-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ==================================================
+   13. MOBILE LAYOUT
+   ================================================== */
+
+@media (max-width: 650px) {
+  :root {
+    --page-padding: 18px;
+    --section-spacing: 3.5rem;
+  }
+
+  .site-header {
+    padding-top: 3.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .site-links {
+    gap: 0.5rem 0.75rem;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .about-photo {
+    max-width: 280px;
+  }
+
+  .about-biography {
+    grid-column: auto;
+  }
+
+  .project-title {
+    margin-bottom: 1.75rem;
+  }
+
+  .project-content {
+    grid-template-columns: 1fr;
+  }
+
+  .project--reversed .project-media,
+  .project--reversed .project-description {
+    order: initial;
+  }
+
+  .project-description {
+    font-size: 1rem;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+    padding-inline: var(--page-padding);
+  }
+}
+
+
+/* ==================================================
+   14. ACCESSIBILITY
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .project-media img:hover {
+    transform: none;
+  }
+}

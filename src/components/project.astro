@@ -1,0 +1,79 @@
+---
+import { Image } from "astro:assets";
+
+interface MediaItem {
+  type: "image" | "video";
+  src: ImageMetadata | string;
+  alt?: string;
+}
+
+interface Props {
+  title: string;
+  mainImage: ImageMetadata;
+  mainImageAlt: string;
+  description: string;
+  skills: string[];
+  media?: MediaItem[];
+  reversed?: boolean;
+}
+
+const {
+  title,
+  mainImage,
+  mainImageAlt,
+  description,
+  skills,
+  media = [],
+  reversed = false
+} = Astro.props;
+---
+
+<article class:list={["project", { "project--reversed": reversed }]}>
+  <h2 class="project-title">{title}</h2>
+
+  <div class="project-grid">
+    <!-- Top Left: Description -->
+    <div class="project-description">
+      <p>{description}</p>
+    </div>
+
+    <!-- Top Right: Main Photo -->
+    <div class="project-main-media">
+      <Image
+        src={mainImage}
+        alt={mainImageAlt}
+        width={800}
+      />
+    </div>
+
+    <!-- Bottom Left: 2 Sub-media items (Photos/Videos) -->
+    <div class="project-sub-media">
+      {media.slice(0, 2).map((item) => (
+        <div class="media-thumb">
+          {item.type === "video" ? (
+            <video
+              src={item.src as string}
+              controls
+              playsinline
+              preload="metadata"
+            />
+          ) : (
+            <Image
+              src={item.src as ImageMetadata}
+              alt={item.alt || ""}
+              width={600}
+            />
+          )}
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom Right: Demonstrated Skills -->
+    <div class="project-skills">
+      <h3>Demonstrated Skills</h3>
+      <ul>
+        {skills.map((skill) => <li>{skill}</li>)}
+      </ul>
+    </div>
+  </div>
+</article>

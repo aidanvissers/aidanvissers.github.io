@@ -1,17 +1,151 @@
 ---
+import "../styles/global.css";
 
+import Header from "../components/Header.astro";
+import About from "../components/About.astro";
+import Project from "../components/Project.astro";
+import Footer from "../components/Footer.astro";
+
+// Main Photos
+import project1Image from "../assets/images/project_1_photo.png";
+import project2Image from "../assets/images/project_2_photo.jpg";
+import project3Image from "../assets/images/project_3_photo.jpg";
+import project4Image from "../assets/images/project_4_photo.jpg";
+
+// Sub-media assets imports
+import project1Media1 from "../assets/images/project_1_media_1.jpg"; 
+import project1Media2 from "../assets/images/project_1_media_2.png"; 
+import project1Media3 from "../assets/images/project_1_media_3.png"; 
+import project2Media2 from "../assets/images/project_2_media_2.png"; 
+import project2Media3 from "../assets/images/project_2_media_3.png"; 
+import project3Media2 from "../assets/images/project_3_media_2.png"; 
+import project3Media3 from "../assets/images/project_3_media_3.png"; 
+import project4Media2 from "../assets/images/project_4_media_2.png"; 
+import project4Media3 from "../assets/images/project_4_media_3.png"; 
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <meta
+      name="description"
+      content="The mechanical engineering and robotics portfolio of Aidan Vissers."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <meta name="generator" content={Astro.generator} />
+
+    <title>Aidan Vissers | Engineering Portfolio</title>
+  </head>
+
+  <body>
+    <Header />
+
+    <main class="container">
+      <About />
+
+      <section id="projects" class="projects">
+        <Project
+          title="Equilibrium Search Tool Internship Project"
+          mainImage={project1Image}
+          mainImageAlt="Equilibrium search tool internship project"
+          description="In the summer of 2026, I was a controls engineering intern at Parrot, one of Europe's top drone companies. 
+          In this internship, I developed a Python tool that Parrot's 250+ engineers will use in the prototyping process. This 
+          tool uses gradient descent and Broyden optimization to automatically find the combination of front RPMs, back RPMs, and 
+          wind speed that will allow a drone to reach free flight for a given pitch down angle. It allows engineers to test a drone 
+          prototype's operating points by mounting it on a stand rather than freely flying it in a wind tunnel and risking damage. 
+          With Parrot's newest drone model, my tool found operating points with an average accuracy of 90%."
+          skills={[
+            "Control Theory and Optimization Methods",
+            "Quadcopter Dynamics",
+            "Python",
+            "Git",
+            "Linux"
+          ]}
+          media={[
+            {type: "image", src: project1Media1, alt: "Media 1"},
+            {type: "image", src: project1Media2, alt: "Media 2"}
+          ]}
+        />
+
+        <Project
+          title="Glove-Controlled Golf Cheating Device"
+          mainImage={project2Image}
+          mainImageAlt="Glove-controlled golf cheating device"
+          description="The Golf Cheating Device was my final project in ES50, Harvard's electrical engineering gateway course. 
+          Together, my partner and I developed a modded glove that users can wear to control our car module. The user can tilt 
+          their hand for locomotion and flick their finger to launch a golf ball out of the car's front. I was responsible for 3D 
+          modeling the car in SolidWorks, assembling it, and designing the circuitry that allows it to be controlled by the glove 
+          and launch the ball. My partner and I then pitched our final project at the ES50 design fair and submitted our technical 
+          report." 
+          skills={[
+            "SolidWorks and CAD",
+            "Circuit Design",
+            "Full-Stack Hardware Development",
+            "Technical Writing"
+          ]}
+          media={[
+            {type: "video", src: "/videos/project_2_media_1.mov"},
+            {type: "image", src: project2Media2, alt: "Media 2"}
+          ]}
+          reversed={true}
+        />
+
+		<Project
+          title="Harmoniq (AI-Powered Music Jam Device)"
+          mainImage={project3Image}
+          mainImageAlt="Harmoniq (AI-powered music jam device)"
+          description="In February 2026, I attended MIT's MakeMIT hackathon event. My team built Harmoniq, a modular music jamming 
+          device that uses ElevenLabs to create backing tracks. The user can connect and disconnect magnetic modules to the 
+          outside faces of the central cube in order to add and take away various instruments from the AI backing track that is 
+          playing from the device. This device could be used by artists in a jam session to dynamically change their background 
+          music or as a kids' toy to help youth develop musical intuition. In this project, I was primarily responsible for 
+          CADing and assembling Harmoniq's structure as well as creating the physical, circuit-completing connections the tool 
+          uses to recognize when modules have been added."
+          skills={[
+            "SolidWorks and CAD",
+			"Circuit Design",
+			"AI and APIs",
+			"Project Pitching/Sales"
+          ]}
+          media={[
+            {type: "image", src: project3Media2, alt: "Media 2"},
+            {type: "image", src: project3Media3, alt: "Media 3"}
+          ]}
+          reversed={false}
+        />
+
+		<Project
+          title="RC Grabber Robot"
+          mainImage={project4Image}
+          mainImageAlt="RC grabber robot"
+          description="The RC Grabber Robot was my final project in ES51, Harvard's mechanical engineering gateway course. My 
+          team was responsible for developing a robot that is capable of picking up a variety of objects and dropping them on
+          shelves at various heights. Additionally, our robot had to be made using each of the shop skills and techniques we 
+          had learned throughout the class, like silicon casting, laster cutting, lathe operation, etc. I was responsible for
+          a portion of the CAD on this project as well as physical assembly and machine operation, design review presentations, 
+          and physics calculations on our final report."
+          skills={[
+            "SolidWorks and CAD",
+            "Machining and Shop Equipment",
+            "Technical Writing"
+          ]}
+          media={[
+            {type: "video", src: "/videos/project_4_media_1.MOV"},
+            {type: "image", src: project4Media2, alt: "Media 2"}
+          ]}
+          reversed={true}
+        />
+      </section>
+    </main>
+
+    <Footer />
+  </body>
 </html>

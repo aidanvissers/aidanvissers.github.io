@@ -1,0 +1,31 @@
+---
+import { Image } from "astro:assets";
+import headshot from "../assets/images/headshot.JPG"
+---
+
+<section id="about" class="about">
+  <div class="about-photo">
+    <Image
+    src={headshot}
+    alt="Portrait of Aidan Vissers"
+    width={375}
+    />
+  </div>
+
+  <div class="about-details">
+    <p>Harvard University '29</p>
+    <p>B.S. Mechanical Engineering & CS Secondary</p>
+    <p>3.92 GPA</p>
+  </div>
+
+  <div class="about-biography">
+    <h2>About Me</h2>
+
+    <p>
+      Hello! My name is Aidan and I am a mechanical engineering student at Harvard with a passion for robotics.
+      I am currently working in the Harvard Microrobotics Lab, and am member of the Harvard Undergraduate Robotics 
+      Club and the Harvard UAV Team. Check out some of my projects below to see what 
+      I've been up to since coming to Harvard!
+    </p>
+  </div>
+</section>
