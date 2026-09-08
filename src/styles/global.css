@@ -579,3 +579,112 @@ figcaption {
     transform: none;
   }
 }
+
+/* ==================================================
+   PRINT / PDF STYLING
+   Only applied when printing or saving as a PDF.
+   ================================================== */
+
+@page {
+  size: Letter;
+  margin: 0.55in;
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+    font-size: 10.5pt;
+  }
+
+  .container {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .site-header {
+    padding: 0 0 0.3in;
+    background: none;
+    border-bottom: 1px solid #999;
+  }
+
+  .site-header h1 {
+    font-size: 30pt;
+  }
+
+  .site-links a {
+    color: black;
+  }
+
+  .about {
+    padding: 0.35in 0;
+    gap: 0.25in;
+  }
+
+  .about-photo img {
+    max-height: 2.3in;
+    box-shadow: none;
+  }
+
+  .projects {
+    padding: 0;
+    border-top: 1px solid #999;
+  }
+
+  .project {
+    padding: 0;
+    break-before: page;
+  }
+
+  .project + .project {
+    border-top: none;
+  }
+
+  .project-title {
+    margin-bottom: 0.25in;
+    font-size: 22pt;
+  }
+
+  .project-content {
+    gap: 0.3in;
+    align-items: start;
+  }
+
+  .project-media img {
+    max-height: 4.5in;
+    box-shadow: none;
+  }
+
+  .project-media img:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .project-description {
+    color: black;
+    font-size: 10.5pt;
+  }
+
+  .project-skills {
+    margin-top: 0.25in;
+  }
+
+  .project-skills li {
+    color: black;
+    background: #eeeeee;
+    border-color: #bbbbbb;
+  }
+
+  .site-footer {
+    padding: 0.25in 0 0;
+    color: black;
+    background: none;
+    border-top: 1px solid #999;
+  }
+
+  a {
+    color: black;
+    text-decoration: none;
+  }
+}
