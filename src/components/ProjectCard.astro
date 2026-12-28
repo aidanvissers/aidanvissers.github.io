@@ -1,0 +1,207 @@
+---
+import { Image } from "astro:assets";
+
+const {
+  title,
+  category,
+  summary,
+  heroImage,
+  heroImageAlt,
+  containHeroImage = false,
+  skills = [],
+  problem,
+  design,
+  validation,
+  result,
+  video,
+  media = []
+} = Astro.props;
+---
+
+<article
+  class:list={[
+    "project-card",
+    { "project-card--contain-hero": containHeroImage }
+  ]}
+>
+  <div class="project-preview">
+    <div class="project-hero">
+      <Image
+        src={heroImage}
+        alt={heroImageAlt}
+        class="project-hero-image"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="project-information">
+      <p class="project-category">{category}</p>
+
+      <h3>{title}</h3>
+
+      <p class="project-summary">{summary}</p>
+
+      <div class="project-skills">
+        <h4>Relevant Skills</h4>
+
+        <ul>
+          {skills.map((skill) => (
+            <li>{skill}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <details class="project-details">
+    <summary>
+      <span class="summary-label summary-label--closed">
+        See More
+      </span>
+
+      <span class="summary-label summary-label--open">
+        Show Less
+      </span>
+
+      <span class="summary-arrow" aria-hidden="true">↓</span>
+    </summary>
+
+    <div class="expanded-project">
+      <div class="project-story">
+        <section>
+          <h4>Problem</h4>
+          <p>{problem}</p>
+        </section>
+
+        <section>
+          <h4>Design</h4>
+          <p>{design}</p>
+        </section>
+
+        <section>
+          <h4>Validation</h4>
+          <p>{validation}</p>
+        </section>
+
+        <section>
+          <h4>Result</h4>
+          <p>{result}</p>
+        </section>
+      </div>
+
+      <div class="project-media-grid">
+        {video && (
+          <div class="project-video">
+            <video
+              class="project-demo-video"
+              controls
+              muted
+              playsinline
+              preload="metadata"
+            >
+              <source src={video} />
+
+              Your browser does not support embedded video.
+            </video>
+          </div>
+        )}
+
+        {media.map((item) => (
+          <div class="project-extra-image">
+            <Image
+              src={item.src}
+              alt={item.alt}
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </details>
+</article>
+
+<script>
+  const videos =
+    document.querySelectorAll<HTMLVideoElement>(
+      ".project-demo-video"
+    );
+
+  function videoIsVisible(video: HTMLVideoElement) {
+    const rectangle = video.getBoundingClientRect();
+
+    const visibleHeight =
+      Math.min(rectangle.bottom, window.innerHeight) -
+      Math.max(rectangle.top, 0);
+
+    return visibleHeight >= rectangle.height * 0.5;
+  }
+
+  function tryToPlayVideo(video: HTMLVideoElement) {
+    const details = video.closest(
+      ".project-details"
+    ) as HTMLDetailsElement | null;
+
+    if (details?.open && videoIsVisible(video)) {
+      video.play().catch(() => {
+        /*
+          Some browser settings may still prevent autoplay.
+          The normal video controls remain available.
+        */
+      });
+    } else {
+      video.pause();
+    }
+  }
+
+  const videoObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target as HTMLVideoElement;
+
+        const details = video.closest(
+          ".project-details"
+        ) as HTMLDetailsElement | null;
+
+        if (
+          entry.isIntersecting &&
+          entry.intersectionRatio >= 0.5 &&
+          details?.open
+        ) {
+          video.play().catch(() => {
+            /*
+              Autoplay can be prevented by browser settings.
+            */
+          });
+        } else {
+          video.pause();
+        }
+      });
+    },
+    {
+      threshold: [0, 0.5, 1]
+    }
+  );
+
+  videos.forEach((video) => {
+    videoObserver.observe(video);
+
+    const details = video.closest(
+      ".project-details"
+    ) as HTMLDetailsElement | null;
+
+    details?.addEventListener("toggle", () => {
+      if (details.open) {
+        /*
+          Wait until the dropdown has finished becoming visible
+          before checking its position.
+        */
+        requestAnimationFrame(() => {
+          tryToPlayVideo(video);
+        });
+      } else {
+        video.pause();
+        video.currentTime = 0;
+      }
+    });
+  });
+</script>

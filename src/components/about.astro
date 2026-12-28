@@ -1,31 +1,58 @@
 ---
 import { Image } from "astro:assets";
-import headshot from "../assets/images/headshot.JPG"
+import headshot from "../assets/images/headshot.JPG";
 ---
 
 <section id="about" class="about">
-  <div class="about-photo">
+  <div class="headshot-wrapper">
     <Image
-    src={headshot}
-    alt="Portrait of Aidan Vissers"
-    width={375}
+      class="headshot"
+      src={headshot}
+      alt="Portrait of Aidan Vissers"
+      loading="eager"
     />
   </div>
 
-  <div class="about-details">
-    <p>Harvard University '29</p>
-    <p>B.S. Mechanical Engineering & CS Secondary</p>
-    <p>3.92 GPA</p>
+  <div class="about-introduction">
+
+    <h1>
+      Aidan Vissers
+    </h1>
+
+    <p class="about-summary">
+      I am a mechanical engineering student at Harvard with a passion 
+      for robotics. I am currently the Chief Engineer of the Harvard UAV Team,
+      a mechanical engineer for the Harvard Undergraduate Robotics Club, and a
+      researcher in the Harvard Microrobotics Lab working in soft robotics.
+      Check out some of my projects below to see what else I've been up to 
+      since coming to Harvard!
+    </p>
   </div>
 
-  <div class="about-biography">
-    <h2>About Me</h2>
+  <div class="about-facts">
+    <div class="fact">
+      <span>School</span>
+      <strong>Harvard University ’29</strong>
+    </div>
 
-    <p>
-      Hello! My name is Aidan and I am a mechanical engineering student at Harvard with a passion for robotics.
-      I am currently working in the Harvard Microrobotics Lab, and am member of the Harvard Undergraduate Robotics 
-      Club and the Harvard UAV Team. Check out some of my projects below to see what 
-      I've been up to since coming to Harvard!
-    </p>
+    <div class="fact">
+      <span>Major</span>
+      <strong>Mechanical Engineering</strong>
+    </div>
+
+    <div class="fact">
+      <span>Secondary</span>
+      <strong>Computer Science</strong>
+    </div>
+
+    <div class="fact">
+      <span>GPA</span>
+      <strong>3.93 / 4.00</strong>
+    </div>
+
+    <div class="fact">
+      <span>Interests</span>
+      <strong>Robotics · Mechatronics</strong>
+    </div>
   </div>
 </section>
